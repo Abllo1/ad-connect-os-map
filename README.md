@@ -1,6 +1,7 @@
 # Ad-Connect OS — Owner Flow Map
 
-**Open:** [`os-flow-map.html`](./os-flow-map.html) — one self-contained file (about 174 KB). Double-click it; it works offline with no server or build step.
+**Shareable link:** https://abllo1.github.io/ad-connect-os-map/  
+**Local copy:** [`os-flow-map.html`](./os-flow-map.html) — one self-contained file (about 174 KB). Double-click it; it works offline with no server or build step.
 
 This is the plain-English map of the whole OS, built for the owner rather than for engineers. It complements the deeper technical companion, [`ad-connect-os.html`](../os-graph/ad-connect-os.html) (linked from the top-right button).
 
@@ -42,6 +43,9 @@ node scripts/os-graph/render.mjs
 # Build and verify the owner flow map.
 node scripts/os-flow-map/build.mjs
 node scripts/os-flow-map/verify.mjs
+
+# Publish the updated copy to the shareable GitHub Pages link (needs GITHUB_PERSONAL_ACCESS_TOKEN).
+node scripts/os-flow-map/publish-github-pages.mjs
 ```
 
 Outputs:
