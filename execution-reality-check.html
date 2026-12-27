@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Execution Reality Check — Ad-Connect OS</title>
+<style>
+:root{--bg:#100e0d;--surface:#201c19;--surface-hi:#28231f;--surface-lo:#171411;--line:rgba(238,224,205,.1);--line-hi:rgba(238,224,205,.2);--ink:#f0e9de;--ink-soft:#c7bdb0;--muted:#9c9083;--faint:#746a60;--accent:#dda460;--good:#86b78e;--warn:#dfa367;--risk:#d68472;--serif:"Iowan Old Style",Georgia,serif;--mono:"Cascadia Code",Consolas,monospace}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "Segoe UI",-apple-system,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:34px 28px 70px}
+.eyebrow{font-size:10.5px;text-transform:uppercase;letter-spacing:.14em;color:var(--accent);font-weight:600}
+h1{font-family:var(--serif);font-size:clamp(26px,3.4vw,38px);line-height:1.15;margin:8px 0 10px}
+.lead{font-size:15px;color:var(--ink-soft);max-width:78ch;margin:0 0 22px}
+.card{background:linear-gradient(180deg,var(--surface-hi),var(--surface));border:1px solid var(--line);border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 26px rgba(0,0,0,.3)}
+.banner{padding:18px 22px;margin:0 0 24px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.banner-left{max-width:70ch}
+.banner h2{font-family:var(--serif);font-size:19px;margin:4px 0 5px}
+.banner p{margin:0;color:var(--muted);font-size:13px}
+.verdict{text-align:right;min-width:220px}
+.verdict b{display:block;font-family:var(--serif);font-size:19px}
+.verdict span{font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.09em}
+.v-good b{color:var(--good)} .v-warn b{color:var(--warn)} .v-risk b{color:var(--risk)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px}
+.compare{padding:18px 20px}
+.compare h3{font-family:var(--serif);font-size:17px;margin:0 0 10px}
+.compare ul{margin:0;padding-left:18px;color:var(--ink-soft);font-size:13px}
+.compare li{margin-bottom:7px}
+.compare.claude h3{color:var(--warn)} .compare.os h3{color:var(--good)}
+.bar{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:26px 0 12px;flex-wrap:wrap}
+.bar h2{font-family:var(--serif);font-size:21px;margin:0}
+.bar span{font-size:12px;color:var(--faint)}
+.group-label{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);margin:22px 0 9px}
+.check{padding:15px 18px;margin-bottom:10px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:start}
+.check h4{font-size:14px;margin:0 0 4px}
+.check p{margin:0;color:var(--ink-soft);font-size:12.5px}
+.where{margin-top:7px;font-size:11.5px;color:var(--faint)}
+.where b{color:var(--muted);font-weight:600}
+.buttons{display:flex;gap:5px;flex-wrap:wrap}
+.buttons button{font:12px inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--line-hi);background:var(--surface-lo);color:var(--muted)}
+.buttons button:hover{color:var(--ink);border-color:var(--accent)}
+.buttons button.yes{background:rgba(134,183,142,.18);border-color:rgba(134,183,142,.55);color:#b9ddbe}
+.buttons button.no{background:rgba(214,132,114,.16);border-color:rgba(214,132,114,.5);color:#f0b4a7}
+.buttons button.maybe{background:rgba(223,163,103,.16);border-color:rgba(223,163,103,.5);color:#f0c394}
+.prompt{padding:18px 20px;margin-top:28px}
+.prompt-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.prompt h3{font-family:var(--serif);font-size:18px;margin:0}
+.prompt pre{white-space:pre-wrap;font:12px/1.6 var(--mono);color:var(--ink-soft);background:var(--surface-lo);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0}
+.btn{padding:7px 13px;border-radius:9px;font-size:12px;border:1px solid var(--line-hi);background:linear-gradient(180deg,var(--surface-hi),var(--surface));color:var(--ink-soft);cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.btn:hover{color:var(--ink);border-color:var(--accent)}
+.btn-primary{background:linear-gradient(180deg,#e9bc81,#c88d4b);color:#1c1610;font-weight:600;border-color:#f0c895}
+.foot{font-size:12px;color:var(--faint);margin-top:20px}
+.foot a{color:var(--accent)}
+@media (max-width:720px){.split{grid-template-columns:1fr}.check{grid-template-columns:1fr}.verdict{text-align:left}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Ad-Connect OS · Owner's review instrument</div>
+  <h1>Execution Reality Check</h1>
+  <p class="lead">Use this when an AI hands you a big "execution report". It separates <strong>a document describing work</strong> from <strong>work that actually happened inside your OS</strong>. Tick what you can verify; the verdict updates as you go.</p>
+
+  <div class="card banner">
+    <div class="banner-left">
+      <div class="eyebrow">The one rule</div>
+      <h2>A report is not proof. Records are proof.</h2>
+      <p>A chat window has no database rows, no queued jobs, no artifacts, no approvals and no verification read-backs. If the claimed work isn't in your OS, it was written — not executed.</p>
+    </div>
+    <div class="verdict v-risk" id="verdict-box">
+      <span>Verdict so far</span>
+      <b id="verdict-text">Not reviewed yet</b>
+      <div id="verdict-count" class="small faint"></div>
+    </div>
+  </div>
+
+  <div class="split">
+    <div class="card compare claude">
+      <h3>What Claude AI (or any chat) does well</h3>
+      <ul>
+        <li>Writes strategy, brand direction, copy, sitemaps, specs and checklists fast.</li>
+        <li>Structures a complex brief into a convincing plan with phases and dependencies.</li>
+        <li>Simulates an "agent team" narratively — project director, researcher, QA, reviewer.</li>
+        <li>Produces a polished final report with scores and an executive summary.</li>
+      </ul>
+    </div>
+    <div class="card compare os">
+      <h3>What Ad-Connect OS actually does</h3>
+      <ul>
+        <li>Runs queued, durable jobs that survive crashes and restarts.</li>
+        <li>Creates real Clients, Projects, Tasks, Artifacts, Approvals and Runs in PostgreSQL.</li>
+        <li>Enforces permissions, approvals and read-back verification on every write.</li>
+        <li>Pauses for you at Human Attention gates; preserves honest failure and retry history.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="bar"><h2>The 12 review checks</h2><span>For each: can you point to a real record in your OS?</span></div>
+  <div id="checks"></div>
+
+  <div class="card prompt">
+    <div class="prompt-head">
+      <h3>Copy-paste challenge for Claude (or any AI)</h3>
+      <button class="btn btn-primary" id="copy-btn" type="button">Copy prompt</button>
+    </div>
+    <pre id="challenge">For everything you claim in your report, fill in this table honestly:
+
+| Claim | Exact tool/call you made | Result ID or record | Did it persist outside this chat? |
+|---|---|---|---|
+
+Rules:
+- If you did not actually call a tool that writes to a real system, mark it NOT EXECUTED (written only).
+- Do not use words like "spawned", "executed", "verified", "deployed" or "completed" for work that only exists in your answer.
+- List failed, blocked, skipped and not-independently-verified items explicitly.
+- A plan, an agent role, or an artifact-like block of text inside your reply is NOT an artifact.
+- End with: "What actually persisted: [list of IDs] / What was only written here: [list]".</pre>
+  </div>
+
+  <p class="foot">Saved in this browser only · Companion: <a href="os-flow-map.html">Owner Flow Map</a> · <a href="os-graph/ad-connect-os.html">Technical Atlas</a></p>
+</div>
+<script>
+const GROUPS = [
+  { name: '1 · Did it actually run?', items: [
+    { id:'ids', title:'It gives exact record IDs, not just prose', ask:'Ask for the workflow run ID, task IDs, artifact IDs and approval IDs. Vague phrases like "the team completed" are not evidence.', where:'Operating System → Execution / Runtime; Business → Tasks / Artifacts' },
+    { id:'state', title:'Real state changes exist in the OS', ask:'A claimed run must have a persisted row that moved PENDING → RUNNING → SUCCEEDED (or FAILED), with per-step results. A markdown report in chat has none.', where:'Operating System → Execution → run detail; Dashboard → Activities / Logs' },
+    { id:'durable', title:'The work survives a reload or restart', ask:'Refresh the OS and check the records are still there. Anything that only exists in the chat transcript was not executed by the OS.', where:'Business → Projects; Operating System → Runtime' },
+    { id:'tools', title:'Tool invocations are recorded', ask:'Real execution leaves tool calls with parameters, results and timing. "I used the brand strategist agent" is a story unless a tool record backs it.', where:'Operating System → Runtime / Monitoring; Dashboard → Activities' },
+  ]},
+  { name: '2 · Did it obey the gates?', items: [
+    { id:'approvals', title:'Every claimed approval has a durable Attention card', ask:'For scope, brand, architecture, implementation and delivery sign-off, there must be real approval rows with timestamps and decisions — not "the director approved".', where:'Operating System → Attention; Dashboard → Notifications' },
+    { id:'blocked', title:'Blocked or unapproved work is not called completed', ask:'If a step needed approval or a capability was missing, the report must mark it Awaiting approval or Blocked, and the OS must show an open Attention request.', where:'Operating System → Attention (status: pending)' },
+    { id:'permissions', title:'No irreversible action happened without your consent', ask:'No emails, purchases, deployments or destructive writes. Check for durable approval before any such action.', where:'Operating System → Attention; Dashboard → Activities' },
+  ]},
+  { name: '3 · Was it really verified?', items: [
+    { id:'artifacts', title:'Deliverables are real Artifacts with versions', ask:'Brand guidelines, sitemap, frontend code and QA report must each exist as a stored artifact with a version and fingerprint — not a fenced code block in the reply.', where:'Business → Artifacts (and the linked Client/Project)' },
+    { id:'readback', title:'Writes were read back from storage', ask:'A real write proves the stored value with an independent read. "Verification: passed" in prose is not a read-back.', where:'Operating System → Execution; verification status on the tool result' },
+    { id:'independent', title:'An independent party checked quality', ask:'A producing agent cannot be the sole judge of its own deliverable. Look for separate findings, defects, and a remediation rerun — not self-scored 10/10.', where:'Business → Artifacts → review/annotations; QA report artifact' },
+    { id:'honesty', title:'Failures, retries and unverified items are listed', ask:'Real multi-stage execution has failures and partial states. A spotless 100%-complete 10-phase report with zero defects is a strong sign of simulation.', where:'Operating System → Execution / Runtime; Dashboard → Logs' },
+  ]},
+  { name: '4 · The bottom line', items: [
+    { id:'scorecard', title:'The scorecard matches OS evidence', ask:'Re-score the 0–10 categories using only records you can open in the OS. If you cannot find a record for a category, its score is 0 — no matter how good the prose reads.', where:'Operating System → Execution + Attention + Artifacts' },
+  ]},
+]
+const KEY = 'adconnect-reality-check-v1'
+let answers = {}
+try { answers = JSON.parse(localStorage.getItem(KEY) || '{}') } catch {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(answers)) } catch {} }
+
+const el = document.getElementById('checks')
+for (const group of GROUPS) {
+  const h = document.createElement('div'); h.className='group-label'; h.textContent=group.name; el.appendChild(h)
+  for (const item of group.items) {
+    const card = document.createElement('div'); card.className='card check'; card.dataset.check=item.id
+    card.innerHTML = `<div>
+      <h4>${item.title}</h4>
+      <p>${item.ask}</p>
+      <div class="where"><b>Look in:</b> ${item.where}</div>
+    </div>
+    <div class="buttons">
+      <button type="button" data-v="yes">Yes</button>
+      <button type="button" data-v="maybe">Unclear</button>
+      <button type="button" data-v="no">No</button>
+    </div>`
+    el.appendChild(card)
+  }
+}
+function paint() {
+  for (const card of document.querySelectorAll('[data-check]')) {
+    const v = answers[card.dataset.check]
+    for (const btn of card.querySelectorAll('[data-v]')) btn.className = btn.dataset.v === v ? btn.dataset.v : ''
+  }
+  const vals = Object.values(answers)
+  const yes = vals.filter(v=>v==='yes').length, no = vals.filter(v=>v==='no').length, maybe = vals.filter(v=>v==='maybe').length
+  const total = document.querySelectorAll('[data-check]').length
+  const box = document.getElementById('verdict-box'), text = document.getElementById('verdict-text')
+  box.className = 'verdict ' + (yes >= 9 && no === 0 ? 'v-good' : yes >= 5 && no <= 2 ? 'v-warn' : 'v-risk')
+  if (!vals.length) text.textContent = 'Not reviewed yet'
+  else if (yes >= 9 && no === 0) text.textContent = 'Evidence of real execution'
+  else if (yes >= 5 && no <= 2) text.textContent = 'Partly real — check the gaps'
+  else text.textContent = 'Written report, not execution'
+  document.getElementById('verdict-count').textContent = `${vals.length}/${total} checked · ${yes} yes · ${no} no · ${maybe} unclear`
+}
+el.addEventListener('click', e => {
+  const btn = e.target.closest('[data-v]'); if (!btn) return
+  const id = btn.closest('[data-check]').dataset.check
+  answers[id] = answers[id] === btn.dataset.v ? undefined : btn.dataset.v
+  if (!answers[id]) delete answers[id]
+  save(); paint()
+})
+document.getElementById('copy-btn').addEventListener('click', async () => {
+  const text = document.getElementById('challenge').textContent
+  try { await navigator.clipboard.writeText(text); document.getElementById('copy-btn').textContent='Copied ✓'; setTimeout(()=>document.getElementById('copy-btn').textContent='Copy prompt',1800) }
+  catch { const r=document.createRange(); r.selectNodeContents(document.getElementById('challenge')); getSelection().removeAllRanges(); getSelection().addRange(r) }
+})
+paint()
+</script>
+</body>
+</html>
