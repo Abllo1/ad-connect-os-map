@@ -1,6 +1,7 @@
 # Ad-Connect OS — Owner Flow Map
 
 **Shareable link:** https://abllo1.github.io/ad-connect-os-map/  
+**Review instrument:** https://abllo1.github.io/ad-connect-os-map/execution-reality-check.html ([local file](./execution-reality-check.html))  
 **Local copy:** [`os-flow-map.html`](./os-flow-map.html) — one self-contained file (about 174 KB). Double-click it; it works offline with no server or build step.
 
 This is the plain-English map of the whole OS, built for the owner rather than for engineers. It complements the deeper technical companion, [`ad-connect-os.html`](../os-graph/ad-connect-os.html) (linked from the top-right button).
